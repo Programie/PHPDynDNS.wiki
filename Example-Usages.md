@@ -1,6 +1,6 @@
 On this page I will show you some stuff you may realize using PHP DynDNS.
 
-# Dynamic firewall using iptables
+## Dynamic firewall using iptables
 
 You should protect your server against bad guys on the net. One good thing is to only open the SSH port for specific IP addresses (For example your external IP address of your router).
 
@@ -37,6 +37,10 @@ The iptables.rules might look like the following:
 -A OUTPUT -o lo -j ACCEPT
 -A FORWARD -i lo -o lo -j ACCEPT
 
+# Allow HTTP
+-A INPUT -p tcp --dport 80 -j ACCEPT
+
+# DynDNS
 -A INPUT -p tcp --dport 22 -s yourhost.example.com -j ACCEPT
 
 COMMIT
