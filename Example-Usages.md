@@ -14,7 +14,32 @@ The post processing script might look like the following:
 
 ```sh
 #! /bin/sh
-/sbin/iptables-restore < /path/to.your/iptables.rules
+/sbin/iptables-restore < /path/to/your/iptables.rules
 ```
 
-**Note:** You have to call that script with root permissions (e.g. sudo)! Simply allow the user running the webserver (e.g. www-data) to execute the script as root (e.g. add *www-data ALL=(ALL) NOPASSWD:/opt/scripts/update_dyndns_iptables.sh* to your /etc/sudoers file).
+The iptables.rules might look like the following:
+
+```
+*filter
+
+# Set defaults
+:INPUT DROP [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+
+# Allow already established connections
+-A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+-A OUTPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+-A FORWARD -m state --state ESTABLISHED,RELATED -j ACCEPT
+
+# Allow local connections
+-A INPUT -i lo -j ACCEPT
+-A OUTPUT -o lo -j ACCEPT
+-A FORWARD -i lo -o lo -j ACCEPT
+
+-A INPUT -p tcp --dport 22 -s yourhost.example.com -j ACCEPT
+
+COMMIT
+```
+
+**Note:** You have to call the script with root permissions (e.g. sudo)! Simply allow the user running the webserver (e.g. www-data) to execute the script as root (e.g. add *www-data ALL=(ALL) NOPASSWD:/opt/scripts/update_dyndns_iptables.sh* to your /etc/sudoers file).
