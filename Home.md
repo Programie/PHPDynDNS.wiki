@@ -1,1 +1,1 @@
-Welcome to the PHPDynDNS wiki!
+Welcome to the PHP DynDNS wiki!
